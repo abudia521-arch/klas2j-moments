@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Messages</title>
+  <style>
+    body{margin:0;font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial; background:#0b1020; color:#e9eeff;}
+    .wrap{max-width:900px;margin:0 auto;padding:24px;}
+    .card{border:1px solid rgba(255,255,255,.12); background:rgba(255,255,255,.05); border-radius:18px; padding:18px;}
+    h1{margin:0 0 8px;font-size:22px;}
+    p{margin:0;color:#b9c1e6;}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+        <div class="card">
+      <h1>Berichten van de klas</h1>
+      <p id="msgMeta">Laden...</p>
+      <div id="messagesList" style="margin-top:14px; display:flex; flex-direction:column; gap:10px;"></div>
+
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="clearBtn" type="button" style="cursor:pointer; border-radius:12px; padding:10px 12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#e9eeff; font-weight:700;">Wis berichten</button>
+        <a href="klas2j.html" style="display:inline-flex; align-items:center; justify-content:center; border-radius:12px; padding:10px 12px; border:1px solid rgba(255,255,255,.18); background:rgba(255,255,255,.06); color:#e9eeff; font-weight:700; text-decoration:none;">Back to klas2j</a>
+      </div>
+    </div>
+  </div>
+<script>
+  const KEY = 'class_messages_v1';
+
+  function load(){
+    const listEl = document.getElementById('messagesList');
+    const metaEl = document.getElementById('msgMeta');
+    let items = [];
+    try{ items = JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ items = []; }
+
+    listEl.innerHTML = '';
+
+    if(!items.length){
+      metaEl.textContent = 'Nog geen berichten.';
+      const empty = document.createElement('div');
+      empty.style.border='1px dashed rgba(255,255,255,.22)';
+      empty.style.background='rgba(255,255,255,.04)';
+      empty.style.borderRadius='14px';
+      empty.style.padding='14px';
+      empty.style.color='#b9c1e6';
+      empty.textContent = 'Wees de eerste om een bericht te plaatsen!';
+      listEl.appendChild(empty);
+      return;
+    }
+
+      metaEl.textContent = items.length + ' bericht(en)';
+
+    // oldest first
+    items.slice().sort((a,b)=> (a.ts||0)-(b.ts||0)).forEach(m=>{
+      const row = document.createElement('div');
+      row.style.border='1px solid rgba(255,255,255,.12)';
+      row.style.background='rgba(255,255,255,.04)';
+      row.style.borderRadius='14px';
+      row.style.padding='12px';
+
+      const t = document.createElement('div');
+      t.style.fontSize='12px';
+      t.style.color='#b9c1e6';
+      const d = m.ts ? new Date(m.ts) : null;
+      t.textContent = d ? d.toLocaleString() : 'Message';
+
+      const b = document.createElement('div');
+      b.style.marginTop='8px';
+      b.style.whiteSpace='pre-wrap';
+      b.style.wordBreak='break-word';
+      b.style.color='#e9eeff';
+      b.textContent = (m.text || '').trim();
+
+      row.appendChild(t);
+      row.appendChild(b);
+      listEl.appendChild(row);
+    });
+  }
+
+  document.getElementById('clearBtn').addEventListener('click', ()=>{
+    if(confirm('Clear all messages from this browser?')){
+      localStorage.removeItem(KEY);
+      load();
+    }
+  });
+
+  load();
+</script>
+</body>
+</html>
+
+

@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>klas2j</title>
+  <style>
+    :root{
+      --bg:#070a16;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.04);
+      --text:#eaf0ff;
+      --muted:rgba(233,238,255,.72);
+      --accent:#6ea8fe;
+      --accent2:#a78bfa;
+      --good:#22c55e;
+      --line:rgba(255,255,255,.14);
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius:18px;
+    }
+
+    /* nicer rendering */
+    html{scroll-behavior:smooth}
+    body{-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background:
+        radial-gradient(1200px 800px at 20% -10%, rgba(110,168,254,.35), transparent 60%),
+        radial-gradient(900px 700px at 90% 10%, rgba(167,139,250,.28), transparent 55%),
+        radial-gradient(600px 500px at 40% 105%, rgba(34,197,94,.18), transparent 60%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.45;
+    }
+    a{color:inherit}
+
+    .wrap{max-width:1100px; margin:0 auto; padding:24px;}
+
+    header{
+      position:relative;
+      padding:42px 0 22px;
+    }
+    .topbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+    }
+    .brand .title{
+      font-size:20px;
+      font-weight:800;
+      letter-spacing:.2px;
+    }
+    .brand .subtitle{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .pill{
+      border:1px solid rgba(255,255,255,.18);
+      background:linear-gradient(90deg, rgba(110,168,254,.16), rgba(167,139,250,.10));
+      padding:10px 12px;
+      border-radius:999px;
+      font-size:13px;
+      color:var(--muted);
+      white-space:nowrap;
+      box-shadow: 0 10px 28px rgba(0,0,0,.25);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns:1fr;}
+    }
+
+    .card{
+      border:1px solid var(--line);
+      background:linear-gradient(180deg, rgba(255,255,255,.075), rgba(255,255,255,.03));
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .hero-main{padding:26px;}
+    h1{
+      margin:0 0 10px;
+      font-size:40px;
+      line-height:1.05;
+      letter-spacing:-.8px;
+    }
+    .lead{color:var(--muted); font-size:15px; margin:0 0 18px;}
+
+    .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px;}
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      text-decoration:none;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.06);
+      transition:transform .15s ease, background .15s ease, border-color .15s ease;
+      font-weight:650;
+      font-size:14px;
+    }
+.btn:hover{transform:translateY(-1px); border-color:rgba(110,168,254,.55); background:rgba(110,168,254,.14)}
+
+    .btn:active{transform:translateY(0px) scale(.99)}
+
+    .stats{
+      padding:18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.15);
+      border-radius:14px;
+      padding:14px;
+    }
+    .stat .k{color:var(--muted); font-size:12px;}
+    .stat .v{font-size:16px; font-weight:800; margin-top:6px;}
+
+    section{padding:12px 0;}
+    .grid{display:grid; gap:16px;}
+    .grid-3{grid-template-columns:repeat(3, 1fr);}
+    @media (max-width: 900px){.grid-3{grid-template-columns:1fr;}}
+
+    .section-title{
+      margin:0 0 10px;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .muted{color:var(--muted)}
+
+    .about{padding:20px;}
+    .about p{margin:0; color:var(--muted);}
+
+    .gallery{padding:16px;}
+    .gallery-grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:10px;
+    }
+    .ph{
+      border-radius:16px;
+      border:1px solid rgba(255,255,255,.16);
+      overflow:hidden;
+      background:rgba(0,0,0,.20);
+      position:relative;
+      min-height:105px;
+      cursor:pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      box-shadow: 0 12px 30px rgba(0,0,0,.18);
+    }
+    .ph img{
+      width:100%; height:100%;
+      object-fit:cover;
+      display:block;
+      transform:scale(1.02);
+      filter:saturate(1.06) contrast(1.03);
+      transition: transform .35s ease;
+    }
+    .ph::after{
+      content:"";
+      position:absolute; inset:0;
+      background:linear-gradient(180deg, rgba(0,0,0,0), rgba(0,0,0,.35));
+      pointer-events:none;
+      opacity:.85;
+      transition: opacity .2s ease;
+    }
+    .ph:hover{
+      transform: translateY(-2px);
+      border-color: rgba(110,168,254,.45);
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+    }
+    .ph:hover img{transform:scale(1.06);}
+    .ph:focus-visible{outline:3px solid rgba(110,168,254,.5); outline-offset:2px;}
+
+    .span-6{grid-column: span 6;}
+    .span-4{grid-column: span 4;}
+    .span-8{grid-column: span 8;}
+    .span-12{grid-column: span 12;}
+    @media (max-width: 900px){
+      .span-6,.span-4,.span-8{grid-column: span 12;}
+    }
+
+    .closing{padding:20px;}
+    .closing textarea{
+      width:100%;
+      min-height:110px;
+      resize:vertical;
+      padding:12px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(0,0,0,.15);
+      color:var(--text);
+      outline:none;
+      margin-top:10px;
+      font-family:inherit;
+    }
+    .note{
+      border:1px dashed rgba(255,255,255,.22);
+      background:rgba(255,255,255,.04);
+      padding:14px;
+      border-radius:14px;
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    footer{padding:26px 0 40px; color:var(--muted); font-size:13px;}
+    .hr{height:1px; background:var(--line); margin:18px 0;}
+
+    /* Lightbox */
+    dialog::backdrop{background:rgba(0,0,0,.6)}
+    dialog{
+      width:min(980px, calc(100vw - 26px));
+      border-radius:20px;
+      border:1px solid rgba(255,255,255,.22);
+      background:rgba(10,14,30,.92);
+      color:var(--text);
+      padding:0;
+      overflow:hidden;
+      box-shadow: 0 30px 90px rgba(0,0,0,.6);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transform-origin: center;
+    }
+    .dlg header{
+      padding:12px 14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin:0;
+      border-bottom:1px solid rgba(255,255,255,.12);
+    }
+    .dlg header .cap{font-weight:800; font-size:14px; color:var(--muted)}
+    .dlg header button{
+      border:1px solid rgba(255,255,255,.18);
+      background:rgba(255,255,255,.06);
+      color:var(--text);
+      border-radius:12px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:700;
+    }
+    .dlg main{padding:14px;}
+    .dlg img{
+      width:100%; height:auto; max-height:70vh;
+      object-fit:contain;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background:#000
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="topbar">
+        <div class="brand">
+          <div class="title">klas2j</div>
+          <div class="subtitle">Memories van klas 2j</div>
+        </div>
+        <div class="pill">klas2j is de beste klas</div>
+      </div>
+
+      <div class="hero">
+        <div class="card hero-main">
+          <h1>Class memories, op één pagina</h1>
+          <p class="lead">Klik op een foto om hem te openen. Voeg je eigen foto’s toe door de bestandsnamen hieronder te vervangen (zelfde map als dit HTML-bestand).</p>
+          <div class="actions">
+            <a class="btn" href="#gallery">Bekijk galerij</a>
+            <a class="btn" href="#about">Over</a>
+            <a class="btn" href="#closing">Laat een bericht achter</a>
+          </div>
+        </div>
+
+        <div class="card stats">
+          <div class="stat">
+            <div class="k">Beste moments</div>
+            <div class="v">4 Photos</div>
+          </div>
+          <div class="stat">
+            <div class="k">gemaakt</div>
+            <div class="v">omar</div>
+          </div>
+          <div class="stat">
+            <div class="k">voor</div>
+            <div class="v">klas2j</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <section id="about">
+      <div class="card about">
+        <div class="section-title">onze klas</div>
+        <p>juff yvon is de liefste juff in klas</p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="card gallery">
+        <div class="section-title">Gallery</div>
+        <div class="gallery-grid">
+          <div class="ph span-8" data-full="9f81bcf6-460c-4f7f-b622-a1432adf3a19.jpg" aria-label="Open photo 1" role="button" tabindex="0">
+            <img src="9f81bcf6-460c-4f7f-b622-a1432adf3a19.jpg" alt="Class photo 1" loading="lazy" />
+          </div>
+          <div class="ph span-4" data-full="65bb82ee-a1e6-43df-884c-fa1bed1a9ee5.jpg" aria-label="Open photo 2" role="button" tabindex="0">
+            <img src="65bb82ee-a1e6-43df-884c-fa1bed1a9ee5.jpg" alt="Class photo 2" loading="lazy" />
+          </div>
+
+          <div class="ph span-4" data-full="a3956cba-fdbf-4137-b4fa-eb20443bbd94.jpg" aria-label="Open photo 3" role="button" tabindex="0">
+            <img src="a3956cba-fdbf-4137-b4fa-eb20443bbd94.jpg" alt="Class photo 3" loading="lazy" />
+          </div>
+          <div class="ph span-8" data-full="d44318b0-878d-4e36-99a0-ab9a59780e83.jpg" aria-label="Open photo 4" role="button" tabindex="0">
+            <img src="d44318b0-878d-4e36-99a0-ab9a59780e83.jpg" alt="Class photo 4" loading="lazy" />
+          </div>
+
+          <div class="ph span-4" data-full="ali carnaval.jpg" aria-label="Open photo 5" role="button" tabindex="0">
+            <img src="ali carnaval.jpg" alt="Ali carnaval" loading="lazy" />
+          </div>
+          <div class="ph span-8" data-full="carnaval.jpg" aria-label="Open photo 6" role="button" tabindex="0">
+            <img src="carnaval.jpg" alt="Carnaval" loading="lazy" />
+          </div>
+
+          <div class="ph span-12" data-full="yvon.jpg" aria-label="Open photo 7" role="button" tabindex="0">
+            <img src="yvon.jpg" alt="Yvon" loading="lazy" />
+          </div>
+
+          <div class="ph span-12" data-full="picknick.jpg" aria-label="Open photo 8" role="button" tabindex="0">
+            <img src="picknick.jpg" alt="Picknick" loading="lazy" />
+          </div>
+        </div>
+              </div>
+    </section>
+
+    <section id="closing">
+        <div class="card closing">
+        <div class="section-title">Laat een bericht achter</div>
+        <div class="muted">Berichten verschijnen op de Berichten-pagina (lokaal; wordt opgeslagen in je browser).</div>
+        <textarea id="msgInput" placeholder="Typ je bericht..."></textarea>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; align-items:center;">
+          <button id="sendBtn" type="button" style="cursor:pointer; border-radius:12px; padding:12px 14px; border:1px solid rgba(255,255,255,.12); background:rgba(110,168,254,.10); color:#e9eeff; font-weight:700;">Bericht versturen</button>
+          <a class="btn" href="message-messages.html" style="padding:12px 14px;">Bekijk berichten</a>
+        </div>
+        <div id="sendStatus" class="note" style="display:none; margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <div class="hr"></div>
+
+    <footer>
+      <div>© Your Class • Made for the final days</div>
+    </footer>
+  </div>
+
+  <dialog id="lightbox" aria-label="Image viewer">
+    <div class="dlg">
+      <header>
+        <div class="cap">Photo</div>
+        <button id="closeBtn" type="button">Close</button>
+      </header>
+      <main>
+        <img id="lightboxImg" alt="Expanded photo" src="" />
+      </main>
+    </div>
+  </dialog>
+
+  <script>
+    const dlg = document.getElementById('lightbox');
+    const img = document.getElementById('lightboxImg');
+    const closeBtn = document.getElementById('closeBtn');
+
+    function openFull(src){
+      img.src = src;
+      if(typeof dlg.showModal === 'function') dlg.showModal();
+      else dlg.setAttribute('open','');
+    }
+
+    closeBtn.addEventListener('click', ()=>{
+      if(typeof dlg.close === 'function') dlg.close();
+      else dlg.removeAttribute('open');
+    });
+
+    document.querySelectorAll('.ph').forEach(el=>{
+      const src = el.getAttribute('data-full');
+      el.addEventListener('click', ()=>openFull(src));
+      el.addEventListener('keydown', (e)=>{
+        if(e.key === 'Enter' || e.key === ' '){
+          e.preventDefault();
+          openFull(src);
+        }
+      });
+    });
+
+    dlg.addEventListener('click', (e)=>{
+      const rect = dlg.getBoundingClientRect();
+      const inDialog = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
+      if(!inDialog){
+        if(typeof dlg.close === 'function') dlg.close();
+        else dlg.removeAttribute('open');
+      }
+    });
+    
+    // messages (local)
+    const KEY = 'class_messages_v1';
+    const sendBtn = document.getElementById('sendBtn');
+    const msgInput = document.getElementById('msgInput');
+    const statusEl = document.getElementById('sendStatus');
+
+    if(sendBtn && msgInput){
+      function getItems(){
+        try{ return JSON.parse(localStorage.getItem(KEY) || '[]'); }catch(e){ return []; }
+      }
+      function setItems(items){
+        localStorage.setItem(KEY, JSON.stringify(items));
+      }
+
+      sendBtn.addEventListener('click', ()=>{
+        const text = (msgInput.value || '').trim();
+        if(!text){
+          statusEl.style.display='block';
+          statusEl.textContent='Please type a message first.';
+          statusEl.style.borderStyle='dashed';
+          return;
+        }
+
+        const items = getItems();
+        items.push({ text, ts: Date.now() });
+        setItems(items);
+        msgInput.value='';
+
+        statusEl.style.display='block';
+        statusEl.textContent='Saved! Open “View messages” to see it.';
+        statusEl.style.borderStyle='dashed';
+      });
+    }
+  </script>
+</body>
+</html>
+
+
